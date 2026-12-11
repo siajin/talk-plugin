@@ -11,7 +11,7 @@ NAMES = r"(?<![가-힣])[가-힣]{2,4}(?=\s*(?:팀장님|선생님|대리님|과
 
 
 def uid(name):
-    return str(uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/siajin/tok-plugin/shortcuts/" + name)).upper()
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/siajin/talk-plugin/shortcuts/" + name)).upper()
 
 
 def output(name):
@@ -143,4 +143,4 @@ def build():
 
 
 if __name__ == "__main__":
-    (ROOT / "TokPlugin-Drive.unsigned.plist").write_bytes(plistlib.dumps(build(), sort_keys=False))
+    (ROOT / "TalkPlugin-Drive.unsigned.plist").write_bytes(plistlib.dumps(build(), sort_keys=False))

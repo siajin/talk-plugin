@@ -2,7 +2,7 @@
 
 iOS 27의 기본 단축어가 카카오톡 알림을 받으면 아이폰에서 본문을 가리고, **내 Drive의 ‘톡플러그인 · 받은 카톡.txt’ 한 파일**에 저장합니다. Apple 개발자 연회비나 별도 iOS 앱은 필요하지 않습니다. 사용자는 자신의 Google 계정에 전용 파일과 저장용 Apps Script를 한 번 만듭니다. [Apple의 알림 자동화 안내](https://support.apple.com/ko-kr/149045)
 
-**배포 상태** · 현재 GitHub에는 [단축어 원본](TokPlugin-Drive.unsigned.plist)이 있습니다. 서명 전 원본은 아이폰이 직접 가져올 수 없습니다. 지금 테스트하려면 [아이폰에서 직접 설정하기](MANUAL.md)를 이용하세요. 배포자가 서명본을 제공하면 아래 2단계에서 바로 추가할 수 있습니다.
+**배포 상태** · 현재 GitHub에는 [단축어 원본](TalkPlugin-Drive.unsigned.plist)이 있습니다. 서명 전 원본은 아이폰이 직접 가져올 수 없습니다. 지금 테스트하려면 [아이폰에서 직접 설정하기](MANUAL.md)를 이용하세요. 배포자가 서명본을 제공하면 아래 2단계에서 바로 추가할 수 있습니다.
 
 ## 1. 내 Drive에 저장할 파일 준비하기
 
@@ -14,7 +14,7 @@ iOS 27의 기본 단축어가 카카오톡 알림을 받으면 아이폰에서 �
 
 ## 2. 아이폰에서 단축어 한 번 설정하기
 
-1. 배포자가 서명한 **TokPlugin-Drive.shortcut**을 파일 앱에서 열어 단축어에 추가하세요. 가져오기 질문에 **내 웹 앱 URL**과 **내 WRITE_KEY**를 순서대로 입력하세요. 각 사용자에게는 빈 템플릿을 공유하세요. 설정을 끝낸 개인 사본에는 쓰기 키가 들어 있습니다.
+1. 배포자가 서명한 **TalkPlugin-Drive.shortcut**을 파일 앱에서 열어 단축어에 추가하세요. 가져오기 질문에 **내 웹 앱 URL**과 **내 WRITE_KEY**를 순서대로 입력하세요. 각 사용자에게는 빈 템플릿을 공유하세요. 설정을 끝낸 개인 사본에는 쓰기 키가 들어 있습니다.
 2. 단축어 편집 화면의 **자동화 → 알림**에서 앱이 **카카오톡**인지 확인하세요. 자동화를 켜고 **실행 전 확인**을 끄세요. 받은 알림의 제목·부제목·본문·날짜는 템플릿에 이미 연결돼 있습니다.
 3. 처음에는 아이폰 잠금을 해제하고 테스트 카톡을 한 건 받으세요. 파일 접근, 웹 연결, 전송을 마친 임시 파일 삭제 등 iOS가 요청한 항목을 확인하고, 반복 실행을 허용하려면 표시되는 **항상 허용** 옵션을 선택하세요.
 4. Drive 문서에 한국 시각과 가려진 본문이 한 번 나오는지 확인하세요. 이어서 아이폰을 잠그고 **같은 문구를 시간 차를 두고 두 번** 받아 두 건으로 남는지 확인하세요. 피클에는 같은 Google 계정의 이 문서를 지정하세요.
@@ -35,7 +35,7 @@ iOS 27의 기본 단축어가 카카오톡 알림을 받으면 아이폰에서 �
 
 ## 배포자용 서명과 검증
 
-iCloud에 로그인된 Mac에서 저장소의 `shortcuts` 폴더로 이동해 `sh sign.sh`를 실행하세요. 이 명령은 빈 템플릿을 새로 생성하고 Apple의 `shortcuts sign --mode anyone`으로 서명합니다. 생성된 `TokPlugin-Drive.shortcut`을 공유하면 각 사용자가 자기 설정을 입력할 수 있습니다. [Apple 단축어 서명 안내](https://support.apple.com/guide/shortcuts-mac/apd455c82f02/mac)
+iCloud에 로그인된 Mac에서 저장소의 `shortcuts` 폴더로 이동해 `sh sign.sh`를 실행하세요. 이 명령은 빈 템플릿을 새로 생성하고 Apple의 `shortcuts sign --mode anyone`으로 서명합니다. 생성된 `TalkPlugin-Drive.shortcut`을 공유하면 각 사용자가 자기 설정을 입력할 수 있습니다. [Apple 단축어 서명 안내](https://support.apple.com/guide/shortcuts-mac/apd455c82f02/mac)
 
 ```sh
 cd shortcuts
@@ -43,7 +43,7 @@ python3 build.py
 python3 template_test.py
 node --test receiver.test.cjs
 # macOS에서 실제 Apple 정규식 엔진으로 가림 예시 확인
-swift MaskTests.swift TokPlugin-Drive.unsigned.plist
+swift MaskTests.swift TalkPlugin-Drive.unsigned.plist
 ```
 
 테스트에는 가상 알림과 모의 Drive 파일을 사용합니다. 실제 아이폰 카톡 알림, 잠금 상태 실행, 실제 Google 계정에서의 파일 갱신은 기기 검증 대상입니다.

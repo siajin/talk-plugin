@@ -14,7 +14,7 @@ jobs:
       - working-directory: shortcuts
         run: |
           python3 build.py
-          git diff --exit-code -- TokPlugin-Drive.unsigned.plist
+          git diff --exit-code -- TalkPlugin-Drive.unsigned.plist
           python3 template_test.py
-          swift MaskTests.swift TokPlugin-Drive.unsigned.plist
+          swift MaskTests.swift TalkPlugin-Drive.unsigned.plist
           node --test receiver.test.cjs

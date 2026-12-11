@@ -1,8 +1,8 @@
-# ![톡플러그인](docs/media/tok-plugin-banner.svg)
+# ![톡플러그인 · TalkPlugin](docs/media/talk-plugin-banner.svg)
 
-**“오늘 받은 카톡에서 마감과 일정을 찾아줘.”** 갤럭시에서 보관할 카톡방을 고르면, 톡플러그인이 수신 메시지의 개인정보를 기기에서 가려 내 Google Drive 파일 하나에 모읍니다. 같은 Drive를 연결한 피클에서 오늘 챙길 일을 물어보세요.
+**“오늘 받은 카톡에서 마감과 일정을 찾아줘.”** 톡플러그인(TalkPlugin)은 갤럭시에서 보관할 카톡방을 고르면, 톡플러그인이 수신 메시지의 개인정보를 기기에서 가려 내 Google Drive 파일 하나에 모읍니다. 같은 Drive를 연결한 피클에서 오늘 챙길 일을 물어보세요.
 
-**[갤럭시용 톡플러그인 받기 (APK)](https://github.com/siajin/tok-plugin/releases/latest/download/tok-plugin.apk)**
+**[갤럭시용 톡플러그인 받기 (APK)](https://github.com/siajin/talk-plugin/releases/latest/download/talk-plugin.apk)**
 
 Android 8.0 이상 · v0.5.9 APK 약 269MB(기기 내 가림 모델 포함) · [설치 방법](#빠른-시작)
 
@@ -16,7 +16,7 @@ Android 8.0 이상 · v0.5.9 APK 약 269MB(기기 내 가림 모델 포함) · [
 
 ### 1. 갤럭시에 설치하기
 
-위의 **갤럭시용 톡플러그인 받기**를 누르세요. 다운로드가 끝나면 **내 파일 → 다운로드 → `tok-plugin.apk`**를 열고 설치합니다. 기존 공개 버전은 같은 서명의 새 APK로 업데이트할 수 있어요.
+위의 **갤럭시용 톡플러그인 받기**를 누르세요. 다운로드가 끝나면 **내 파일 → 다운로드 → `talk-plugin.apk`**를 열고 설치합니다. 기존 공개 버전은 같은 서명의 새 APK로 업데이트할 수 있어요.
 
 ### 2. 보관할 카톡방 고르기
 

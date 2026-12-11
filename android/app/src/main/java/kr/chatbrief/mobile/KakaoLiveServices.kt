@@ -19,7 +19,7 @@ private fun visibleBody(raw: CharSequence?): String? = raw?.toString()?.trim()?.
 @OptIn(ExperimentalCoroutinesApi::class)
 private val captureDispatcher = Dispatchers.IO.limitedParallelism(1)
 private fun serviceScope() = CoroutineScope(SupervisorJob() + captureDispatcher +
-    CoroutineExceptionHandler { _, _ -> android.util.Log.w("TokPlugin","대화 저장 실패") })
+    CoroutineExceptionHandler { _, _ -> android.util.Log.w("TalkPlugin","대화 저장 실패") })
 
 class KakaoNotices : NotificationListenerService() {
     private val scope = serviceScope()

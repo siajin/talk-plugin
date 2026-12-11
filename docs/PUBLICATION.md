@@ -1,10 +1,10 @@
 # 톡플러그인 GitHub 공개 준비
 
-이번 단계에서는 로컬에서 공개 후보를 빌드하고 검증합니다. 새 GitHub 저장소, 릴리스 또는 공유 링크는 생성하지 않습니다. 저장소 이름은 `tok-plugin`, 갤럭시 앱 이름은 **톡플러그인**입니다. 로컬 빌드와 검증의 신규 지출 상한은 0원입니다. 배포 후보에서 앱 이름·설치 버튼·패키지 식별자·이전 배포 서명을 확인합니다. 개인 할 일 앱과 디버깅 미니앱은 이 제품의 설치 과정 및 소스 배포에서 제외합니다.
+이번 단계에서는 로컬에서 공개 후보를 빌드하고 검증합니다. 새 GitHub 저장소, 릴리스 또는 공유 링크는 생성하지 않습니다. 저장소 이름은 `talk-plugin`, 갤럭시 앱 이름은 **톡플러그인**입니다. 로컬 빌드와 검증의 신규 지출 상한은 0원입니다. 배포 후보에서 앱 이름·설치 버튼·패키지 식별자·이전 배포 서명을 확인합니다. 개인 할 일 앱과 디버깅 미니앱은 이 제품의 설치 과정 및 소스 배포에서 제외합니다.
 
 ## 소스 후보
 
-공개용 시작 문서는 [PUBLIC_README.md](PUBLIC_README.md)입니다. `python tools/prepare_github.py --repository siajin/tok-plugin --output 출력폴더`를 실행하면 정확한 최신 APK 다운로드 버튼을 포함한 README와 소스 ZIP이 생성됩니다. 소스 압축본은 이 문서를 루트 README로 사용하며 안드로이드 코드·테스트·빌드 도구·외부 라이선스만 담습니다. 로컬 설정, 서명 키, 휴대폰 캡처, 개발 중계 서버, 개인 계정의 Drive 파일과 과거 테스트 기록은 제외합니다. 원본 프로젝트 폴더 전체를 그대로 올리지 마세요.
+공개용 시작 문서는 [PUBLIC_README.md](PUBLIC_README.md)입니다. `python tools/prepare_github.py --repository siajin/talk-plugin --output 출력폴더`를 실행하면 정확한 최신 APK 다운로드 버튼을 포함한 README와 소스 ZIP이 생성됩니다. 소스 압축본은 이 문서를 루트 README로 사용하며 안드로이드 코드·테스트·빌드 도구·외부 라이선스만 담습니다. 로컬 설정, 서명 키, 휴대폰 캡처, 개발 중계 서버, 개인 계정의 Drive 파일과 과거 테스트 기록은 제외합니다. 원본 프로젝트 폴더 전체를 그대로 올리지 마세요.
 
 가림 모델은 소스 압축본에서 제외하고 APK에는 포함합니다. 소스에서 빌드할 때는 `android/prepare_model.py`가 지정한 버전과 SHA-256을 검증합니다.
 
@@ -13,4 +13,4 @@
 1. 프로젝트 자체의 재사용 라이선스와 권리자 표기를 결정합니다. 포함된 외부 자료의 고지와 라이선스는 유지합니다.
 2. 배포자가 보관할 릴리스 키로 APK에 서명하고 서명 인증서 지문을 기록합니다. 이미 배포한 경우 업데이트에도 같은 서명 키를 사용합니다. 개발용 앱과 릴리스의 서명이 다르면 Android가 기존 앱 업데이트를 거부하므로 첫 설치 검증은 별도 테스트 기기로 진행합니다. 서명 키와 비밀번호는 소스 저장소에 올리지 않습니다. [Android 앱 서명](https://developer.android.com/studio/publish/app-signing)
 3. 서명한 **최종 APK**의 SHA-256을 계산하고 새 기기에 설치합니다. 본인 Drive 파일 생성, 피클 기본 채팅의 날짜별 수신 건수, 두 번째 사용자의 파일 분리를 확인합니다. 닷 경로는 실제 테스트 후 검증 상태를 갱신합니다.
-4. 최종 공개 승인을 받은 뒤 선별한 소스를 올리고, 서명한 APK를 매 릴리스마다 같은 이름인 `tok-plugin.apk`로 첨부하고 `SHA256SUMS.txt`도 첨부합니다. 최신 정식 릴리스로 설정하면 README의 설치 버튼은 계속 최신 APK를 가리킵니다. 일반 사용자는 APK만 받습니다. 서명 전 APK는 설치용으로 배포하지 않습니다. [GitHub 릴리스 관리](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+4. 최종 공개 승인을 받은 뒤 선별한 소스를 올리고, 서명한 APK를 매 릴리스마다 같은 이름인 `talk-plugin.apk`로 첨부하고 `SHA256SUMS.txt`도 첨부합니다. 최신 정식 릴리스로 설정하면 README의 설치 버튼은 계속 최신 APK를 가리킵니다. 일반 사용자는 APK만 받습니다. 서명 전 APK는 설치용으로 배포하지 않습니다. [GitHub 릴리스 관리](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)

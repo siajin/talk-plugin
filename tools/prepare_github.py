@@ -16,9 +16,9 @@ PUBLIC_FILES = (
     "android/app/src/main/assets/Read-KakaoTalk-Message-LICENSE.txt",
     "android/app/src/main/assets/veil/LICENSE", "android/app/src/main/assets/veil/NOTICE.txt",
     "android/app/src/main/assets/veil/vocab.txt", "docs/PUBLIC_README.md",
-    "docs/PUBLICATION.md", "docs/media/tok-plugin-banner.svg", "tools/prepare_github.py",
+    "docs/PUBLICATION.md", "docs/media/talk-plugin-banner.svg", "tools/prepare_github.py",
     "docs/media/capture-settings.png", "docs/media/capture-permissions.png", "docs/media/drive-connect.png",
-    "shortcuts/README.md", "shortcuts/MANUAL.md", "shortcuts/build.py", "shortcuts/Code.gs", "shortcuts/TokPlugin-Drive.unsigned.plist",
+    "shortcuts/README.md", "shortcuts/MANUAL.md", "shortcuts/build.py", "shortcuts/Code.gs", "shortcuts/TalkPlugin-Drive.unsigned.plist",
     "shortcuts/sign.sh", "shortcuts/template_test.py", "shortcuts/MaskTests.swift", "shortcuts/receiver.test.cjs",
 )
 
@@ -27,7 +27,7 @@ def prepare(repository, destination):
     if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", repository) or repository.split("/")[1] in (".", ".."):
         raise ValueError("Use a GitHub repository in owner/name form.")
     destination.mkdir(parents=True, exist_ok=True)
-    url = f"https://github.com/{repository}/releases/latest/download/tok-plugin.apk"
+    url = f"https://github.com/{repository}/releases/latest/download/talk-plugin.apk"
     template = (ROOT / "docs/PUBLIC_README.md").read_text(encoding="utf-8")
     start = template.index("<!-- mobile-install-link -->")
     end = template.index("<!-- /mobile-install-link -->") + len("<!-- /mobile-install-link -->")
@@ -43,7 +43,7 @@ def prepare(repository, destination):
     files = {ROOT / name for name in PUBLIC_FILES}
     for pattern in ("*/java/**/*.kt", "*/AndroidManifest.xml", "main/res/**/*.xml"):
         files.update((ROOT / "android/app/src").glob(pattern))
-    archive = destination / f"tok-plugin-{version}-source.zip"
+    archive = destination / f"talk-plugin-{version}-source.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as bundle:
         bundle.writestr("README.md", readme)
         for path in sorted(files):

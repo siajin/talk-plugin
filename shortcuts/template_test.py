@@ -16,7 +16,7 @@ class TemplateTests(unittest.TestCase):
             self.assertEqual(self.actions[q["ActionIndex"]]["WFWorkflowActionParameters"][q["ParameterKey"]], "")
         trigger, = self.workflow["WFWorkflowTriggers"]
         self.assertEqual(trigger["WFTriggerSerializedParameters"]["SelectedApps"]["BundleIdentifier"], "com.iwilab.KakaoTalk")
-        source = Path(__file__).with_name("TokPlugin-Drive.unsigned.plist").read_bytes()
+        source = Path(__file__).with_name("TalkPlugin-Drive.unsigned.plist").read_bytes()
         self.assertEqual(plistlib.loads(source), self.workflow)
 
     def test_file_and_network_fields(self):
