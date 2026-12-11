@@ -1,7 +1,8 @@
 platform :ios, '16.0'
 project 'TokPlugin.xcodeproj'
 target 'TokPlugin' do
-  pod 'onnxruntime-objc', '1.22.0'
+  pod 'onnxruntime-c', :path => '.runtime/onnxruntime-c'
+  pod 'onnxruntime-objc', :path => '.runtime/onnxruntime-objc'
   target 'TokPluginTests' do
     inherit! :search_paths
   end

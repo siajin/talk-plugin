@@ -36,6 +36,8 @@ def prepare(repository, destination):
     build = (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8")
     version = re.search(r'versionName\s*=\s*"([\d.]+)"', build).group(1)
     files = {ROOT / name for name in PUBLIC_FILES}
+    for pattern in ("project.yml", "Podfile", "prepare_runtime.py", "App/*.swift", "App/*.h", "Tests/*.swift"):
+        files.update((ROOT / "ios").glob(pattern))
     for pattern in ("*/java/**/*.kt", "*/AndroidManifest.xml", "main/res/**/*.xml"):
         files.update((ROOT / "android/app/src").glob(pattern))
     archive = destination / f"tok-plugin-{version}-source.zip"

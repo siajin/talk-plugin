@@ -15,6 +15,7 @@ jobs:
         working-directory: ios
         run: |
           python3 ../android/prepare_model.py
+          python3 prepare_runtime.py
           brew install xcodegen
           xcodegen generate
           pod install
