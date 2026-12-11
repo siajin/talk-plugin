@@ -1,6 +1,6 @@
 # ![톡플러그인 · TalkPlugin](docs/media/talk-plugin-banner.svg)
 
-**“오늘 받은 카톡에서 마감과 일정을 찾아줘.”** 톡플러그인(TalkPlugin)은 갤럭시에서 보관할 카톡방을 고르면, 톡플러그인이 수신 메시지의 개인정보를 기기에서 가려 내 Google Drive 파일 하나에 모읍니다. 같은 Drive를 연결한 피클에서 오늘 챙길 일을 물어보세요.
+**“오늘 받은 카톡에서 마감과 일정을 찾아줘.”** 갤럭시에서 보관할 카톡방을 고르면 톡플러그인(TalkPlugin)이 수신 메시지의 개인정보를 기기에서 가려 내 Google Drive 파일 하나에 모읍니다. 같은 Drive를 연결한 피클에서 오늘 챙길 일을 물어보세요.
 
 **[갤럭시용 톡플러그인 받기 (APK)](https://github.com/siajin/talk-plugin/releases/latest/download/talk-plugin.apk)**
 
