@@ -176,7 +176,7 @@ actor Storage {
     }
 
     // Coordinate ownership check and atomic replacement together. A retry regenerates the same snapshot.
-    private func writeOwnedFile(_ url: URL, state: Archive) throws {
+    func writeOwnedFile(_ url: URL, state: Archive) throws {
         var error: NSError?
         var result: Result<Void, Error>?
         NSFileCoordinator().coordinate(writingItemAt: url, options: .forReplacing, error: &error) { coordinated in
