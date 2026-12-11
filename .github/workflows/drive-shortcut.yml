@@ -1,0 +1,20 @@
+name: Drive shortcut checks
+on:
+  push:
+    paths: ['shortcuts/**', '.github/workflows/drive-shortcut.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: shortcuts
+        run: |
+          python3 build.py
+          git diff --exit-code -- TokPlugin-Drive.unsigned.plist
+          python3 template_test.py
+          swift MaskTests.swift TokPlugin-Drive.unsigned.plist
+          node --test receiver.test.cjs

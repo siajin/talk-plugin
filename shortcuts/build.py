@@ -56,13 +56,13 @@ def build():
 
     def start(name, value, code, **params):
         action(name, "conditional", GroupingIdentifier=uid(name), WFControlFlowMode=0, WFCondition=code,
-               WFInput=token(value), **params)
+               WFInput={"Type": "Variable", "Variable": token(value)}, **params)
 
     def end(name):
         return action(name+"-end", "conditional", GroupingIdentifier=uid(name), WFControlFlowMode=2)
 
     def replace(name, source, pattern, replacement, regex=True):
-        return action(name, "text.replace", WFInput=token(source), WFReplaceTextFind=pattern,
+        return action(name, "text.replace", WFInput=mixed(source), WFReplaceTextFind=pattern,
                       WFReplaceTextReplace=replacement, WFReplaceTextCaseSensitive=False,
                       WFReplaceTextRegularExpression=regex)
 
@@ -77,7 +77,7 @@ def build():
     for label, value, pattern in [
         ("url", url, r"\Ahttps://script\.google\.com/macros/s/[A-Za-z0-9_-]+/exec\z"),
         ("key", key, r"\A[a-f0-9]{64}\z")]:
-        valid = action(label+"-match", "text.match", text=token(value), WFMatchTextPattern=pattern)
+        valid = action(label+"-match", "text.match", text=mixed(value), WFMatchTextPattern=pattern, ShowWhenRun=False)
         start(label+"-invalid", valid, 101)
         action(label+"-warning", "notification", WFNotificationActionTitle="톡플러그인 설정", WFNotificationActionBody="개인 연결 주소와 쓰기 키를 확인하세요.")
         action(label+"-stop", "exit")
@@ -85,12 +85,14 @@ def build():
 
     # Only masked drafts enter this queue. It intentionally contains no connection credentials.
     queue_name = digest("queue-namespace", "queue:", key)
-    folder = action("folder", "file.createfolder", WFFilePath=mixed("TokPlugin-", queue_name))
+    folder = action("folder", "file.createfolder", WFFilePath=mixed("TokPlugin-", queue_name),
+                    WFFolder={"displayName": "Shortcuts", "filename": "Documents",
+                              "fileLocation": {"relativeSubpath": "", "WFFileLocationType": "Shortcuts"}})
     raw = text("body", notice("Body"))
     start("has-body", raw, 100)
+    start("has-date", text("original-date", notice("Date")), 100)
     date = action("date", "format.date", WFDate=token(notice("Date")), WFDateFormatStyle="Custom",
                   WFDateFormat="yyyy-MM-dd'T'HH:mm:ss.SSSXXXXX", WFLocale="en_US_POSIX")
-    start("has-date", date, 100)
     title, subtitle = text("title", notice("Title")), text("subtitle", notice("Subtitle"))
     room = digest("room", key, ":room:", title)
     fields = [encode("id-"+name, field) for name, field in [("title", title), ("sub", subtitle), ("body", raw)]]
@@ -114,10 +116,10 @@ def build():
     action("loop", "repeat.each", GroupingIdentifier=uid("loop"), WFControlFlowMode=0, WFInput=token(files))
     item = {"Type": "Variable", "VariableName": "Repeat Item"}
     queued = action("read-draft", "detect.text", WFInput=token(item))
-    event_id = action("read-id", "text.match", text=token(queued), WFMatchTextPattern=r"\A[0-9a-fA-F]{64}(?=\n)")
+    event_id = action("read-id", "text.match", text=mixed(queued), WFMatchTextPattern=r"\A[0-9a-fA-F]{64}(?=\n)", ShowWhenRun=False)
     start("valid-draft", event_id, 100)
     post = text("request", key, "\n", queued)
-    response = action("send", "downloadurl", WFURL=token(url), WFHTTPMethod="POST", WFHTTPBodyType="File",
+    response = action("send", "downloadurl", WFURL=mixed(url), WFHTTPMethod="POST", WFHTTPBodyType="File",
                       WFRequestVariable=token(post))
     reply = action("response-text", "detect.text", WFInput=token(response))
     start("ack", reply, 4, WFConditionalActionString=mixed("OK ", event_id))
