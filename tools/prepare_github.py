@@ -8,6 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FILES = (
+    "PRIVACY.md", "docs/media/quick-tour.mp4",
     ".gitignore", "android/gradlew", "android/gradlew.bat",
     "android/build.gradle.kts", "android/settings.gradle.kts", "android/gradle.properties",
     "android/prepare_model.py", "android/gradle/wrapper/gradle-wrapper.jar",
@@ -35,6 +36,7 @@ def prepare(repository, destination):
     readme = readme.replace("](media/", "](docs/media/").replace("](../android/", "](android/")
     readme = readme.replace('src="media/', 'src="docs/media/')
     readme = readme.replace("](../shortcuts/", "](shortcuts/")
+    readme = readme.replace("](../PRIVACY.md)", "](PRIVACY.md)")
     (destination / "README.md").write_bytes(readme.encode("utf-8"))
     build = (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8")
     version = re.search(r'versionName\s*=\s*"([\d.]+)"', build).group(1)
