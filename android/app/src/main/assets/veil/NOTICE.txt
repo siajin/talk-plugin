@@ -1,0 +1,9 @@
+Veil-PII-Ko-Lite by Wontae Kim (1T), licensed under Apache License 2.0.
+https://huggingface.co/1T/veil-pii-ko-lite/tree/a8343030ef774ad78d6f0481a6877a971cef759d
+Unmodified model.int8.onnx, SHA-256 35f8fd66a328b32b67b79f93a4c29d790dddaa8f094a165efc095ef5e312194d.
+vocab.txt is derived from that release's tokenizer.json in token-ID order.
+Backbone: monologg/koelectra-base-v3-discriminator (Apache 2.0).
+Training sources credited by the model author include KDPII (Fei, Kang et al.,
+IEEE Access 2024, CC BY 4.0), BCCard/privacy-filter-openpii-masking (CC BY 4.0),
+and synthetic data. The Apache license accompanies this file.
+The app implements its own token alignment and conservative span expansion.

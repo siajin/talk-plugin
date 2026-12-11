@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">톡플러그인</string>
+    <string name="capture_description">수집 대상으로 설정한 카카오톡 대화방에서 화면에 보이는 메시지를 기기에 보관합니다. Google Drive를 연결하면 선택한 방의 메시지를 기기에서 가린 뒤 선택한 파일 형식으로 저장합니다.</string>
+    <string name="screen_service_name">톡플러그인 · 카톡방 화면 읽기</string>
+    <string name="notice_service_name">톡플러그인 · 카톡 알림 읽기</string>
+</resources>
