@@ -32,8 +32,3 @@ replay_pid*.log
 *.hprof
 /android/app/src/main/assets/veil/model.int8.onnx
 /android/app/src/main/assets/veil/*.part
-/ios/Pods/
-/ios/.runtime/
-/ios/*.xcodeproj/
-/ios/*.xcworkspace/
-/ios/DerivedData/
