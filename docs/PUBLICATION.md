@@ -14,3 +14,5 @@
 2. 배포자가 보관할 릴리스 키로 APK에 서명하고 서명 인증서 지문을 기록합니다. 이미 배포한 경우 업데이트에도 같은 서명 키를 사용합니다. 개발용 앱과 릴리스의 서명이 다르면 Android가 기존 앱 업데이트를 거부하므로 첫 설치 검증은 별도 테스트 기기로 진행합니다. 서명 키와 비밀번호는 소스 저장소에 올리지 않습니다. [Android 앱 서명](https://developer.android.com/studio/publish/app-signing)
 3. 서명한 **최종 APK**의 SHA-256을 계산하고 새 기기에 설치합니다. 본인 Drive 파일 생성, 피클 기본 채팅의 날짜별 수신 건수, 두 번째 사용자의 파일 분리를 확인합니다. 닷 경로는 실제 테스트 후 검증 상태를 갱신합니다.
 4. 최종 공개 승인을 받은 뒤 선별한 소스를 올리고, 서명한 APK를 매 릴리스마다 같은 이름인 `talk-plugin.apk`로 첨부하고 `SHA256SUMS.txt`도 첨부합니다. 최신 정식 릴리스로 설정하면 README의 설치 버튼은 계속 최신 APK를 가리킵니다. 일반 사용자는 APK만 받습니다. 서명 전 APK는 설치용으로 배포하지 않습니다. [GitHub 릴리스 관리](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+
+이전 버전에서 공유된 링크를 유지하려면 매 새 정식 릴리스에도 서명 APK의 동일한 사본을 `tok-plugin.apk`로 첨부하고 두 다운로드의 SHA-256이 일치하는지 확인하세요.

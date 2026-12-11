@@ -4,6 +4,8 @@
 
 **[갤럭시용 톡플러그인 받기 (APK)](https://github.com/siajin/talk-plugin/releases/latest/download/talk-plugin.apk)**
 
+받기 버튼이 열리지 않으면 [최신 릴리스의 Assets](https://github.com/siajin/talk-plugin/releases/latest)에서 **talk-plugin.apk**를 선택하세요.
+
 Android 8.0 이상 · v0.5.9 APK 약 269MB(기기 내 가림 모델 포함) · [설치 방법](#빠른-시작)
 
 **[20초로 보는 사용 예시 ▶](docs/media/quick-tour.mp4)** · 가상의 업무 톡 두 건이 견적서 마감과 회의 일정으로 정리되는 과정입니다. 수집·Drive 설정은 실제 갤럭시 화면이며, 마지막 요약은 예시입니다.
