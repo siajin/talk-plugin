@@ -17,7 +17,7 @@ PUBLIC_FILES = (
     "android/app/src/main/assets/veil/vocab.txt", "docs/PUBLIC_README.md",
     "docs/PUBLICATION.md", "docs/media/tok-plugin-banner.svg", "tools/prepare_github.py",
     "docs/media/capture-settings.png", "docs/media/capture-permissions.png", "docs/media/drive-connect.png",
-    "shortcuts/README.md", "shortcuts/build.py", "shortcuts/Code.gs", "shortcuts/TokPlugin-Drive.unsigned.plist",
+    "shortcuts/README.md", "shortcuts/MANUAL.md", "shortcuts/build.py", "shortcuts/Code.gs", "shortcuts/TokPlugin-Drive.unsigned.plist",
     "shortcuts/sign.sh", "shortcuts/template_test.py", "shortcuts/MaskTests.swift", "shortcuts/receiver.test.cjs",
 )
 
