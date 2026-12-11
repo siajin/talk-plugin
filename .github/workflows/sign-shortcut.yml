@@ -1,0 +1,27 @@
+name: Sign Drive shortcut
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - shortcuts/build.py
+      - .github/workflows/sign-shortcut.yml
+permissions:
+  contents: read
+jobs:
+  sign:
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and sign the blank template for anyone
+        working-directory: shortcuts
+        run: |
+          python3 build.py
+          plutil -convert binary1 -o "$RUNNER_TEMP/input.shortcut" TokPlugin-Drive.unsigned.plist
+          shortcuts sign --mode anyone --input "$RUNNER_TEMP/input.shortcut" --output TokPlugin-Drive.shortcut
+          python3 -c 'from pathlib import Path; assert Path("TokPlugin-Drive.shortcut").read_bytes()[:4] == b"AEA1"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-drive-shortcut
+          path: shortcuts/TokPlugin-Drive.shortcut
+          retention-days: 3
