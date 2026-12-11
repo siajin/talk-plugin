@@ -15,7 +15,7 @@ PUBLIC_FILES = (
     "android/app/src/main/assets/Read-KakaoTalk-Message-LICENSE.txt",
     "android/app/src/main/assets/veil/LICENSE", "android/app/src/main/assets/veil/NOTICE.txt",
     "android/app/src/main/assets/veil/vocab.txt", "docs/PUBLIC_README.md",
-    "docs/PUBLICATION.md", "tools/prepare_github.py",
+    "docs/PUBLICATION.md", "docs/media/tok-plugin-banner.svg", "tools/prepare_github.py",
 )
 
 
@@ -28,7 +28,9 @@ def prepare(repository, destination):
     start = template.index("<!-- mobile-install-link -->")
     end = template.index("<!-- /mobile-install-link -->") + len("<!-- /mobile-install-link -->")
     readme = template[:start] + f"**[갤럭시용 톡플러그인 받기 (APK)]({url})**" + template[end:]
-    (destination / "README.md").write_text(readme, encoding="utf-8")
+    # The template lives in docs; the generated README lives at the repository root.
+    readme = readme.replace("](media/", "](docs/media/").replace("](../android/", "](android/")
+    (destination / "README.md").write_bytes(readme.encode("utf-8"))
     build = (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8")
     version = re.search(r'versionName\s*=\s*"([\d.]+)"', build).group(1)
     files = {ROOT / name for name in PUBLIC_FILES}
