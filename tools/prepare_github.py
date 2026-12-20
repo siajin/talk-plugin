@@ -18,8 +18,6 @@ PUBLIC_FILES = (
     "android/app/src/main/assets/veil/vocab.txt", "docs/PUBLIC_README.md",
     "docs/PUBLICATION.md", "docs/media/talk-plugin-banner.svg", "tools/prepare_github.py",
     "docs/media/capture-settings.png", "docs/media/capture-permissions.png", "docs/media/drive-connect.png",
-    "shortcuts/README.md", "shortcuts/MANUAL.md", "shortcuts/build.py", "shortcuts/Code.gs", "shortcuts/TalkPlugin-Drive.unsigned.plist",
-    "shortcuts/sign.sh", "shortcuts/template_test.py", "shortcuts/MaskTests.swift", "shortcuts/receiver.test.cjs",
 )
 
 
@@ -35,7 +33,6 @@ def prepare(repository, destination):
     # The template lives in docs; the generated README lives at the repository root.
     readme = readme.replace("](media/", "](docs/media/").replace("](../android/", "](android/")
     readme = readme.replace('src="media/', 'src="docs/media/')
-    readme = readme.replace("](../shortcuts/", "](shortcuts/")
     readme = readme.replace("](../PRIVACY.md)", "](PRIVACY.md)")
     (destination / "README.md").write_bytes(readme.encode("utf-8"))
     build = (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8")
