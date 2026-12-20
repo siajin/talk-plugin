@@ -5,6 +5,9 @@ import android.content.ClipboardManager
 import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.Color
@@ -15,6 +18,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
@@ -110,20 +116,22 @@ internal fun DrivePanel(activity: MainActivity, rooms: List<LocalRoom>, update: 
                     Text(state.getString("status",null) ?: "첫 저장을 준비하고 있어요.",color=Ink)
                     val written=state.getLong("written",0)
                     if (written>0) Text("마지막 저장 · " + displayTime(written),color=Muted,style=MaterialTheme.typography.bodySmall)
-                } else Text("받은 카톡을 내 Drive에 저장하고 피클이나 닷에서 읽을 수 있어요.",color=Ink)
+                } else Text("받은 카톡을 내 Drive에 저장하고 피클 기본 채팅에서 읽을 수 있어요.",color=Ink)
             }
         }
         Panel {
             val name = state.getString("name", "").orEmpty()
             if (!connected) {
                 SettingTitle("저장할 파일")
-                DriveDestinationButtons(activity.driveAuth.preparing,activity.driveAuth::start)
+                DriveDestinationButtons(activity.driveAuth)
             } else {
                 SettingTitle(if(readable) "피클에서 읽기" else "파일 형식")
                 if (readable && name.isNotBlank()) {
                     Text("질문을 복사해 피클 기본 채팅에 붙여 넣으세요. 연결한 파일 이름이 함께 들어가요.",color=Muted,style=MaterialTheme.typography.bodyMedium)
                     Button(modifier=Modifier.fillMaxWidth().heightIn(min=48.dp),onClick={
-                        val prompt = "내 Google Drive의 ‘$name’ 파일에서 오늘 받은 카톡을 요약해 줘."
+                        val prompt = "내 Google Drive의 파일 이름이 ‘$name’인 톡플러그인 문서를 다시 열어 줘. " +
+                            "읽은 파일 이름과 문서의 마지막 갱신 시각, 한국 시간 기준 오늘 수신 건수를 알려줘. " +
+                            "수신일이 오늘로 확인된 카톡만 방별로 요약해 줘. 파일을 열 수 없으면 알려줘."
                         activity.getSystemService(ClipboardManager::class.java)
                             .setPrimaryClip(ClipData.newPlainText("피클에 물어볼 문장",prompt))
                         copiedPrompt=true
@@ -131,6 +139,7 @@ internal fun DrivePanel(activity: MainActivity, rooms: List<LocalRoom>, update: 
                 } else if (!readable) {
                     Text("현재 파일은 암호화 형식이에요. 피클 기본 채팅에 연결하려면 일반 문서를 선택해 주세요.",color=Muted)
                     ReadableDriveButton(activity.driveAuth.preparing || busy) { activity.driveAuth.start(readable=true) }
+                    if (!manage || !locationOptions) DriveAuthorizationFeedback(activity.driveAuth)
                 }
                 TextButton(onClick={DriveSync.enqueue(activity,force=true)}) { Text("지금 동기화") }
             }
@@ -167,7 +176,7 @@ internal fun DrivePanel(activity: MainActivity, rooms: List<LocalRoom>, update: 
                 Disclosure("저장 위치 변경",locationOptions,{locationOptions=!locationOptions},!busy && !activity.driveAuth.preparing)
                 if (locationOptions) {
                     Text("새 문서를 선택하면 이후 대화는 새 파일에 저장해요. 기존 암호화 파일은 해당 폴더를 선택해 다시 연결할 수 있어요.",color=Muted)
-                    DriveDestinationButtons(activity.driveAuth.preparing, activity.driveAuth::start)
+                    DriveDestinationButtons(activity.driveAuth)
                     if (BuildConfig.DEBUG && !readable && state.getLong("written", 0) > 0) {
                         OutlinedButton(onClick={
                             val clip=ClipData.newPlainText("내 피클 연결 코드",DriveLink.pairing(activity))
@@ -180,7 +189,6 @@ internal fun DrivePanel(activity: MainActivity, rooms: List<LocalRoom>, update: 
                 }
                 TextButton(enabled=!busy && !activity.driveAuth.preparing,onClick={remove=true}) { Text("Drive 연결 해제") }
             }
-            if(activity.driveAuth.feedback.isNotBlank()) Text(activity.driveAuth.feedback)
         }
     }
     if(remove) AlertDialog(onDismissRequest={remove=false},title={Text("Drive 동기화를 중지할까요?")},
@@ -192,15 +200,34 @@ internal fun DrivePanel(activity: MainActivity, rooms: List<LocalRoom>, update: 
 }
 
 @Composable
-private fun DriveDestinationButtons(preparing: Boolean, connect: (Boolean, Boolean) -> Unit) {
+private fun DriveDestinationButtons(authorization: DriveAuthorization) {
+    val preparing = authorization.preparing
     var formats by rememberSaveable { mutableStateOf(false) }
     Text("내 드라이브에서 한 번 저장하면 같은 파일이 자동으로 갱신돼요.",color=Muted,style=MaterialTheme.typography.bodyMedium)
-    ReadableDriveButton(preparing) { connect(false, true) }
+    ReadableDriveButton(preparing) { authorization.start(readable = true) }
+    DriveAuthorizationFeedback(authorization)
     Disclosure("암호화 저장 옵션",formats,{formats=!formats},!preparing)
     if (formats) {
-        OutlinedButton(enabled = !preparing, onClick = { connect(false, false) }) { Text("암호화 파일 연결") }
-        TextButton(enabled = !preparing, onClick = { connect(true, false) }) { Text("암호화 파일을 폴더에 보관") }
+        OutlinedButton(enabled = !preparing, onClick = { authorization.start() }) { Text("암호화 파일 연결") }
+        TextButton(enabled = !preparing, onClick = { authorization.start(folder = true) }) { Text("암호화 파일을 폴더에 보관") }
     }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun DriveAuthorizationFeedback(authorization: DriveAuthorization) {
+    val feedback = authorization.feedback
+    if (feedback.isBlank()) return
+    val requester = remember { BringIntoViewRequester() }
+    LaunchedEffect(feedback, authorization.preparing) {
+        if (!authorization.preparing) requester.bringIntoView()
+    }
+    Text(
+        text = feedback,
+        modifier = Modifier.bringIntoViewRequester(requester).semantics { liveRegion = LiveRegionMode.Polite },
+        color = if (authorization.preparing) Muted else MaterialTheme.colorScheme.error,
+        style = MaterialTheme.typography.bodySmall,
+    )
 }
 
 @Composable

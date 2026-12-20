@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_FILES = (
-    "PRIVACY.md", "docs/media/quick-tour.mp4",
+    "PRIVACY.md", "docs/media/quick-tour.mp4", "docs/media/pickle-example.png",
     ".gitignore", "android/gradlew", "android/gradlew.bat",
     "android/build.gradle.kts", "android/settings.gradle.kts", "android/gradle.properties",
     "android/prepare_model.py", "android/gradle/wrapper/gradle-wrapper.jar",
@@ -18,6 +18,7 @@ PUBLIC_FILES = (
     "android/app/src/main/assets/veil/vocab.txt", "docs/PUBLIC_README.md",
     "docs/PUBLICATION.md", "docs/media/talk-plugin-banner.svg", "tools/prepare_github.py",
     "docs/media/capture-settings.png", "docs/media/capture-permissions.png", "docs/media/drive-connect.png",
+    "docs/media/drive-file-picker.png",
 )
 
 
