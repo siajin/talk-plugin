@@ -12,7 +12,9 @@ Android 8.0 이상 · APK 약 269MB(기기 내 가림 모델 포함) · [설치�
 
 <img src="docs/media/pickle-example.png" width="264" alt="가상 대화의 피클 답변 예시. 금요일 오후 3시까지 견적서를 보내고, 다음 주 월요일 오전 10시에 회의에 참석합니다.">
 
-**[20초 사용 예시 보기 ▶](docs/media/quick-tour.mp4)** · 수집·Drive 설정은 실제 갤럭시 화면입니다. 마지막 요약은 가상 대화로 만든 예시입니다.
+**[▶ 처음 설치하고 설정하기](https://cdn.jsdelivr.net/gh/siajin/talk-plugin@main/docs/media/talk-plugin-first-setup.mp4)** · APK 설치, 카톡 읽기 권한, Drive 저장 위치 고르기
+
+**[▶ 실제 앱 사용 영상](https://cdn.jsdelivr.net/gh/siajin/talk-plugin@db3de1155377b3518175b6fdd6ba9f04615dc24f/docs/media/talk-plugin-live-demo.mp4)** · 가상 대화로 대화방 보기와 수집·연결 화면 시연
 
 [권한과 개인정보 안내](PRIVACY.md) · [APK 검증](#apk-검증) · [연결 문제](#연결-문제)
 
